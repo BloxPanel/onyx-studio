@@ -407,10 +407,10 @@ export default function WebsiteEditor() {
         onClick={event => { event.stopPropagation(); setSelectedId(section.id); }}>
         {section.children.map((child, index) => renderElement(child, section, index))}
         {alignmentGuides?.sectionId === section.id && alignmentGuides.verticalX !== null && alignmentGuides?.verticalX !== undefined && (
-          <div aria-hidden="true" style={{ position: 'absolute', left: alignmentGuides.verticalX, top: 0, height: '100%', borderLeft: '1px solid #ff3535', pointerEvents: 'none', zIndex: 1000 }} />
+          <div aria-hidden="true" style={{ position: 'absolute', left: alignmentGuides.verticalX, top: 0, height: '100%', borderLeft: '1px solid var(--accent)', pointerEvents: 'none', zIndex: 1000 }} />
         )}
         {alignmentGuides?.sectionId === section.id && alignmentGuides.horizontalY !== null && alignmentGuides?.horizontalY !== undefined && (
-          <div aria-hidden="true" style={{ position: 'absolute', left: 0, top: alignmentGuides.horizontalY, width: '100%', borderTop: '1px solid #ff3535', pointerEvents: 'none', zIndex: 1000 }} />
+          <div aria-hidden="true" style={{ position: 'absolute', left: 0, top: alignmentGuides.horizontalY, width: '100%', borderTop: '1px solid var(--accent)', pointerEvents: 'none', zIndex: 1000 }} />
         )}
         {selectedId === section.id && <span className="onyx-section-tag">SECTION  -  {height}px</span>}
       </div>
@@ -436,11 +436,11 @@ export default function WebsiteEditor() {
           title="Undo (Ctrl+Z)" aria-keyshortcuts="Control+Z Meta+Z">Undo</button>
         <button type="button" onClick={redo} disabled={!historyAvailability.redo}
           title="Redo (Ctrl+Y or Ctrl+Shift+Z)" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z">Redo</button>
-        <button onClick={() => setDevice('desktop')}>Desktop</button>
-        <button onClick={() => setDevice('mobile')}>Mobile</button>
+        <button aria-pressed={device === 'desktop'} onClick={() => setDevice('desktop')}>Desktop</button>
+        <button aria-pressed={device === 'mobile'} onClick={() => setDevice('mobile')}>Mobile</button>
         <button onClick={() => void saveProjectFile(project)}>Save Project</button>
         <button onClick={() => fileInput.current?.click()}>Open Project</button>
-        <button onClick={() => download('index.html', exportWebsite(project), 'text/html')}>Export HTML</button>
+        <button className="primary-action" onClick={() => download('index.html', exportWebsite(project), 'text/html')}>Export HTML</button>
         <details className="website-export-dropdown" onKeyDown={event => {
           event.stopPropagation();
           if (event.key === 'Escape') {
@@ -464,7 +464,7 @@ export default function WebsiteEditor() {
                   placeholder={key === 'language' ? 'en' : key.endsWith('Url') ? 'https://…' : ''}
                   onChange={event => commitProject(previous => ({ ...previous, metadata: { ...previous.metadata, [key]: event.target.value } }))} />}
             </label>)}
-            <button type="button" onClick={() => download('index.html', exportWebsite(project), 'text/html')}>Download HTML</button>
+            <button type="button" className="primary-action" onClick={() => download('index.html', exportWebsite(project), 'text/html')}>Download HTML</button>
           </div>
         </details>
         <input hidden ref={fileInput} type="file" accept=".onyx,.json" onChange={event => {

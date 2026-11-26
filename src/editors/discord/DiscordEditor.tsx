@@ -236,7 +236,7 @@ function DiscordEditor() {
             <p>Design Discord embeds visually. Export real code.</p>
           </div>
 
-          <button onClick={downloadCode}>
+          <button className="primary-action" onClick={downloadCode}>
             Export Code ↓
           </button>
         </header>
@@ -442,7 +442,7 @@ function DiscordEditor() {
             </div>
 
             {embed.fields.length === 0 && (
-              <p style={{ color: '#9398ad' }}>
+              <p style={{ color: 'var(--text-secondary)' }}>
                 No fields yet. Add one to get started.
               </p>
             )}
@@ -453,8 +453,8 @@ function DiscordEditor() {
                 style={{
                   marginTop: 18,
                   padding: 15,
-                  background: '#10131b',
-                  border: '1px solid #393e50',
+                  background: 'var(--bg)',
+                  border: '1px solid var(--border)',
                   borderRadius: 8,
                 }}
               >

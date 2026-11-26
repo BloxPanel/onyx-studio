@@ -179,7 +179,7 @@ export default function DiscordPreview({ embed }: DiscordPreviewProps) {
 
       <p style={{
         fontSize: 12,
-        color: '#9398ad',
+        color: 'var(--text-secondary)',
         marginTop: 15,
       }}>
         Preview approximates Discord's embed layout.
