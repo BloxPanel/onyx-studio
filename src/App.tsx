@@ -7,40 +7,17 @@ export default function App() {
 
   return (
     <div className={workspace === 'website' ? 'onyx-website-workspace' : undefined}>
-      <nav style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 10,
-        padding: '10px 20px',
-        background: '#090d16',
-        borderBottom: '1px solid #303648',
-        color: 'white',
-        fontFamily: 'system-ui, sans-serif',
-      }}>
+      <nav className="app-navigation">
         <strong style={{ marginRight: 15 }}>◆ ONYX STUDIO</strong>
         <button
+          className={`workspace-tab${workspace === 'website' ? ' active' : ''}`}
           onClick={() => setWorkspace('website')}
-          style={{
-            background: workspace === 'website' ? '#6366f1' : '#242b3e',
-            color: '#fff',
-            border: 0,
-            borderRadius: 6,
-            padding: '10px 14px',
-            cursor: 'pointer',
-          }}
         >
           Website Studio
         </button>
         <button
+          className={`workspace-tab${workspace === 'discord' ? ' active' : ''}`}
           onClick={() => setWorkspace('discord')}
-          style={{
-            background: workspace === 'discord' ? '#6366f1' : '#242b3e',
-            color: '#fff',
-            border: 0,
-            borderRadius: 6,
-            padding: '10px 14px',
-            cursor: 'pointer',
-          }}
         >
           Discord Studio
         </button>

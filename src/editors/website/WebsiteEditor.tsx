@@ -69,6 +69,9 @@ type SavePickerWindow = Window & {
     types: { description: string; accept: Record<string, string[]> }[];
   }) => Promise<{ createWritable: () => Promise<{ write: (data: string) => Promise<void>; close: () => Promise<void>; abort: () => Promise<void> }> }>;
 };
+type TrustpilotWindow = Window & {
+  Trustpilot?: { loadFromElement: (element: HTMLElement, forceReload?: boolean) => void };
+};
 async function saveProjectFile(project: WebProject) {
   const content = JSON.stringify(project, null, 2);
   const pickerWindow = window as SavePickerWindow;
@@ -104,9 +107,12 @@ export default function WebsiteEditor() {
     sectionId: string; verticalX: number | null; horizontalY: number | null;
   } | null>(null);
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
+  const [reviewPromptOpen, setReviewPromptOpen] = useState(false);
+  const [reviewPromptDismissed, setReviewPromptDismissed] = useState(false);
   const [canvasWidth, setCanvasWidth] = useState(DESIGN_WIDTH);
   const canvasHost = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const trustbox = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const undoStack = useRef<WebProject[]>([]);
   const redoStack = useRef<WebProject[]>([]);
@@ -116,6 +122,29 @@ export default function WebsiteEditor() {
   const selectedRef = useRef(selectedId);
   useEffect(() => { selectedRef.current = selectedId; }, [selectedId]);
   const gestureStart = useRef<WebProject | null>(null);
+  useEffect(() => {
+    if (!reviewPromptOpen) return;
+    const loadWidget = () => {
+      const element = trustbox.current;
+      const trustpilot = (window as TrustpilotWindow).Trustpilot;
+      if (element && trustpilot) trustpilot.loadFromElement(element, true);
+    };
+    const script = document.getElementById('trustpilot-widget-script');
+    if ((window as TrustpilotWindow).Trustpilot) {
+      loadWidget();
+      return;
+    }
+    script?.addEventListener('load', loadWidget, { once: true });
+    return () => script?.removeEventListener('load', loadWidget);
+  }, [reviewPromptOpen]);
+  function exportHtml() {
+    download('index.html', exportWebsite(project), 'text/html');
+    if (!reviewPromptDismissed) setReviewPromptOpen(true);
+  }
+  function dismissReviewPrompt() {
+    setReviewPromptOpen(false);
+    setReviewPromptDismissed(true);
+  }
   function refreshHistoryAvailability() {
     setHistoryAvailability({ undo: undoStack.current.length > 0, redo: redoStack.current.length > 0 });
   }
@@ -407,10 +436,10 @@ export default function WebsiteEditor() {
         onClick={event => { event.stopPropagation(); setSelectedId(section.id); }}>
         {section.children.map((child, index) => renderElement(child, section, index))}
         {alignmentGuides?.sectionId === section.id && alignmentGuides.verticalX !== null && alignmentGuides?.verticalX !== undefined && (
-          <div aria-hidden="true" style={{ position: 'absolute', left: alignmentGuides.verticalX, top: 0, height: '100%', borderLeft: '1px solid #ff3535', pointerEvents: 'none', zIndex: 1000 }} />
+          <div aria-hidden="true" style={{ position: 'absolute', left: alignmentGuides.verticalX, top: 0, height: '100%', borderLeft: '1px solid var(--accent)', pointerEvents: 'none', zIndex: 1000 }} />
         )}
         {alignmentGuides?.sectionId === section.id && alignmentGuides.horizontalY !== null && alignmentGuides?.horizontalY !== undefined && (
-          <div aria-hidden="true" style={{ position: 'absolute', left: 0, top: alignmentGuides.horizontalY, width: '100%', borderTop: '1px solid #ff3535', pointerEvents: 'none', zIndex: 1000 }} />
+          <div aria-hidden="true" style={{ position: 'absolute', left: 0, top: alignmentGuides.horizontalY, width: '100%', borderTop: '1px solid var(--accent)', pointerEvents: 'none', zIndex: 1000 }} />
         )}
         {selectedId === section.id && <span className="onyx-section-tag">SECTION  -  {height}px</span>}
       </div>
@@ -436,11 +465,11 @@ export default function WebsiteEditor() {
           title="Undo (Ctrl+Z)" aria-keyshortcuts="Control+Z Meta+Z">Undo</button>
         <button type="button" onClick={redo} disabled={!historyAvailability.redo}
           title="Redo (Ctrl+Y or Ctrl+Shift+Z)" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z">Redo</button>
-        <button onClick={() => setDevice('desktop')}>Desktop</button>
-        <button onClick={() => setDevice('mobile')}>Mobile</button>
+        <button aria-pressed={device === 'desktop'} onClick={() => setDevice('desktop')}>Desktop</button>
+        <button aria-pressed={device === 'mobile'} onClick={() => setDevice('mobile')}>Mobile</button>
         <button onClick={() => void saveProjectFile(project)}>Save Project</button>
         <button onClick={() => fileInput.current?.click()}>Open Project</button>
-        <button onClick={() => download('index.html', exportWebsite(project), 'text/html')}>Export HTML</button>
+        <button className="primary-action" onClick={exportHtml}>Export HTML</button>
         <details className="website-export-dropdown" onKeyDown={event => {
           event.stopPropagation();
           if (event.key === 'Escape') {
@@ -464,7 +493,7 @@ export default function WebsiteEditor() {
                   placeholder={key === 'language' ? 'en' : key.endsWith('Url') ? 'https://…' : ''}
                   onChange={event => commitProject(previous => ({ ...previous, metadata: { ...previous.metadata, [key]: event.target.value } }))} />}
             </label>)}
-            <button type="button" onClick={() => download('index.html', exportWebsite(project), 'text/html')}>Download HTML</button>
+            <button type="button" className="primary-action" onClick={exportHtml}>Download HTML</button>
           </div>
         </details>
         <input hidden ref={fileInput} type="file" accept=".onyx,.json" onChange={event => {
@@ -555,6 +584,33 @@ export default function WebsiteEditor() {
         </>}
       </aside>
     </div>
+    {reviewPromptOpen && <div className="review-prompt-backdrop" onClick={dismissReviewPrompt}>
+      <section
+        className="review-prompt"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="review-prompt-title"
+        onKeyDown={event => {
+          if (event.key === 'Escape') dismissReviewPrompt();
+        }}
+        onClick={event => event.stopPropagation()}
+      >
+        <h2 id="review-prompt-title">How was your Onyx Studio experience?</h2>
+        <p>Hey! Did you find Onyx Studio easy to use? If so, leave us a review! If not, let us know what could change, we value your input!</p>
+        <div
+          ref={trustbox}
+          className="trustpilot-widget"
+          data-locale="en-US"
+          data-template-id="56278e9abfbbba0bdcd568bc"
+          data-businessunit-id="6b123435f21a16086d8676dc"
+          data-style-height="52px"
+          data-style-width="100%"
+        >
+          <a href="https://www.trustpilot.com/review/builtbybuzz.dev" target="_blank" rel="noopener">Trustpilot</a>
+        </div>
+        <button type="button" autoFocus onClick={dismissReviewPrompt}>Maybe later</button>
+      </section>
+    </div>}
   </div>;
 }
 
