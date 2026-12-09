@@ -2,47 +2,100 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- TrustBox script -->
-    <script id="trustpilot-widget-script" type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
-    <!-- End TrustBox script -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Primary Metadata -->
-    <title>Onyx Studio | Free HTML & Discord Embed Builder</title>
-
+    <title>Onyx Studio | Free Open-Source HTML & Discord Embed Builder</title>
     <meta
       name="description"
-      content="Design websites and Discord embeds visually with Onyx Studio. Free HTML export, no forced branding, no subscriptions, and zero hosting lock-in."
+      content="Design websites and Discord embeds visually with Onyx Studio—a free, open-source drag-and-drop builder by BuiltByBuzz. Customize 12+ components, create custom components, and export watermark-free HTML with zero sign-up and 100% local browser storage."
     />
-
     <meta name="author" content="BuiltByBuzz" />
     <meta name="robots" content="index, follow" />
-
     <link rel="canonical" href="https://studio.builtbybuzz.dev/" />
 
     <!-- Open Graph Metadata -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BuiltByBuzz" />
+    <meta property="og:url" content="https://studio.builtbybuzz.dev/" />
     <meta property="og:title" content="Onyx Studio | Build Visually. Create Freely." />
     <meta
       property="og:description"
-      content="Create websites and Discord embeds with a free visual editor. Own your code, host anywhere, and enjoy zero forced branding."
+      content="Free, open-source drag-and-drop HTML website and Discord embed builder. Customize 12+ components, create your own, and export watermark-free HTML with zero sign-up and 100% local browser storage."
     />
-    <meta property="og:url" content="https://studio.builtbybuzz.dev/" />
+    <meta property="og:image" content="https://builtbybuzz.dev" />
 
     <!-- Twitter / X Metadata -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://studio.builtbybuzz.dev/" />
     <meta name="twitter:title" content="Onyx Studio | BuiltByBuzz" />
     <meta
       name="twitter:description"
-      content="Free visual website and Discord embed builder. Your creations, your code, your freedom."
+      content="Free, open-source drag-and-drop HTML website and Discord embed builder. 12+ customizable components, custom component creation, watermark-free exports, zero sign-up, and 100% local storage."
     />
+    <meta name="twitter:image" content="https://builtbybuzz.dev" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+        "name": "Onyx Studio",
+        "url": "https://studio.builtbybuzz.dev/",
+        "description": "Free, open-source drag-and-drop HTML website and Discord embed builder with 12+ customizable components, custom component creation, watermark-free HTML exports, zero sign-up, and 100% local browser storage.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "codeRepository": "https://github.com",
+        "author": {
+          "@type": "Organization",
+          "name": "BuiltByBuzz",
+          "url": "https://builtbybuzz.dev"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Free and open-source visual editor",
+          "Drag-and-drop HTML website builder",
+          "Visual Discord embed builder",
+          "12+ customizable components (colors, text, borders)",
+          "Custom component creation",
+          "Watermark-free HTML exports",
+          "Zero sign-up required",
+          "100% local browser storage with no server data collection"
+        ]
+      }
+    </script>
+
+    <!-- TrustBox script -->
+    <script
+      id="trustpilot-widget-script"
+      type="text/javascript"
+      src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
+      async
+    ></script>
+    <!-- End TrustBox script -->
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>Onyx Studio | Free Open-Source HTML & Discord Embed Builder</h1>
+        <p>
+          Design websites and Discord embeds visually with Onyx Studio, a free and open-source
+          drag-and-drop builder by BuiltByBuzz. Customize 12+ built-in components (colors, text,
+          and borders) or create your own reusable custom components.
+        </p>
+        <p>
+          Export clean, watermark-free HTML with zero sign-up, zero subscriptions, and no hosting
+          lock-in. Everything stays 100% in your local browser storage with no server data
+          collection.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
